@@ -3,19 +3,16 @@
 // Значения берутся из переменных окружения (задаются в web.config / пуле IIS / .env),
 // либо из server-php/config/local-config.php (не коммитится в git).
 //
-// Движок БД переключается через SVDRIVERS_DB_DRIVER:
-//   mysql  — продакшн (IIS + MySQL)  [по умолчанию]
-//   sqlite — локальная проверка без MySQL (послабление схемы, см. lib/Db.php)
+// Движок БД — только MySQL 8+ (PDO mysql). Других движков проект не поддерживает.
 
 $defaults = [
-    'SVDRIVERS_DB_DRIVER'  => 'mysql',
     'SVDRIVERS_DB_HOST'    => '127.0.0.1',
     'SVDRIVERS_DB_PORT'    => '3306',
     'SVDRIVERS_DB_NAME'    => 'svdrivers',
     'SVDRIVERS_DB_USER'    => 'svdrivers',
     'SVDRIVERS_DB_PASS'    => '',
     'SVDRIVERS_DB_SOCKET'  => '',
-    // Каталог данных для sqlite-режима и outbox-писем
+    // Каталог для outbox-писем (когда SMTP не настроен)
     'SVDRIVERS_DATA_DIR'   => __DIR__ . '/../data',
     // Секрет подписи JWT (обязательно задайте свой, длинный и случайный!)
     'JWT_SECRET'           => 'change-me-to-a-long-random-string',

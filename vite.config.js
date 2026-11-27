@@ -5,6 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
+    // dev-режим: /api/* проксируется на PHP-бэкенд (server-php/),
+    // запуск: php -S localhost:4000 server-php/dev-router.php
     proxy: {
       "/api": "http://localhost:4000",
     },

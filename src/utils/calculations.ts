@@ -130,7 +130,7 @@ function csvEscape(value: unknown): string {
 }
 
 export function hashPassword(password: string): string {
-  // TODO: демо-хэш для localStorage-версии. В боевом бэкенде используется bcrypt (server/index.js).
+  // TODO: демо-хэш для localStorage-версии. В боевом бэкенде используется bcrypt (server-php/, password_hash).
   let hash = 0;
   for (let i = 0; i < password.length; i++) {
     const char = password.charCodeAt(i);

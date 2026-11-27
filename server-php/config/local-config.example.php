@@ -1,8 +1,8 @@
 <?php
 // Скопируйте этот файл в local-config.php и задайте свои значения.
 // local-config.php НЕ должен попадать в git (секреты!).
-$GLOBALS['SVDRIVERS_DB_DRIVER'] = 'mysql';
 $GLOBALS['SVDRIVERS_DB_HOST']   = '127.0.0.1';
+$GLOBALS['SVDRIVERS_DB_PORT']   = '3306';
 $GLOBALS['SVDRIVERS_DB_NAME']   = 'svdrivers';
 $GLOBALS['SVDRIVERS_DB_USER']   = 'svdrivers';
 $GLOBALS['SVDRIVERS_DB_PASS']   = 'StrongPass_2026!';

@@ -1,15 +1,11 @@
 <?php
-// Инициализация демо-аккаунтов SVdrivers (порт server/seed.js).
+// Инициализация демо-аккаунтов SVdrivers.
 // Запуск: php server-php/database/seed.php   (повторный запуск безопасен — INSERT игнорируется при существующем email)
+// Предварительно примените схему: php server-php/database/migrate.php
 
 require_once __DIR__ . '/../lib/UsersRepo.php';
 
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit("Только CLI\n"); }
-
-// Для sqlite-режима убедимся, что таблицы созданы
-if (Db::driver() === 'sqlite') {
-    require __DIR__ . '/migrate.php';
-}
 
 $demo = [
     ['username' => 'Администратор', 'email' => 'admin@svdrivers.ru',    'password' => 'Admin2026!',   'role' => 'admin'],

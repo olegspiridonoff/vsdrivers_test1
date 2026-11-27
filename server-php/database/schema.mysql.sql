@@ -1,7 +1,8 @@
 -- ============================================================
--- SVdrivers — эталонная схема MySQL 8 (порт с SQLite/Supabase-версий)
--- Импорт: mysql -u root -p < database.mysql.sql
---  (или выполните в phpMyAdmin / MySQL Workbench)
+-- SVdrivers — эталонная схема MySQL 8 (единственный поддерживаемый движок БД)
+-- Импорт: mysql -u root -p < schema.mysql.sql
+--  (или выполните в phpMyAdmin / MySQL Workbench,
+--   либо: php server-php/database/migrate.php)
 -- Пароли — только bcrypt-хэши ($2y$), plaintext не хранится нигде.
 -- ============================================================
 

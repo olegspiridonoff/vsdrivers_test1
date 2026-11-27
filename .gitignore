@@ -1,1 +1,8 @@
 dist/
+node_modules/
+.env
+server-php/config/local-config.php
+server-php/data/
+*.db
+*.db-journal
+*.log

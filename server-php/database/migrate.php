@@ -1,7 +1,6 @@
 <?php
-// Применение схемы к текущему драйверу БД (config: SVDRIVERS_DB_DRIVER).
+// Применение схемы MySQL (database/schema.mysql.sql) к текущей БД (config: SVDRIVERS_DB_*).
 // Запуск: php server-php/database/migrate.php
-// Для sqlite схема адаптируется на лету (Db::adapt), для MySQL выполняется как есть.
 
 require_once __DIR__ . '/../lib/Db.php';
 
@@ -22,10 +21,8 @@ $stmts = array_filter(array_map('trim', explode(';', implode("\n", $clean))));
 
 $pdo = Db::pdo();
 foreach ($stmts as $s) {
-    $adapted = Db::adapt($s);
-    // sqlite не умеет CREATE DATABASE/USE — пропускаем
-    if (preg_match('/^\s*(CREATE DATABASE|USE)\b/i', $adapted)) continue;
-    $pdo->exec($adapted);
-    echo "OK: " . substr(preg_replace('/\s+/', ' ', $adapted), 0, 60) . "...\n";
+    if (preg_match('/^\s*(CREATE DATABASE|USE)\b/i', $s)) continue; // подключаемся к готовой БД из конфига
+    $pdo->exec($s);
+    echo "OK: " . substr(preg_replace('/\s+/', ' ', $s), 0, 60) . "...\n";
 }
-echo "Migrate done. Driver=" . Db::driver() . "\n";
+echo "Migrate done.\n";

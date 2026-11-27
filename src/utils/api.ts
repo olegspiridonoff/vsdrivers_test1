@@ -1,5 +1,6 @@
-// Клиент REST API SVdrivers (PHP-бэкенд server-php/ в проде, Express+SQLite в dev).
-// В dev-режиме запросы проксируются Vite на http://localhost:4000 (см. vite.config.js),
+// Клиент REST API SVdrivers (PHP + MySQL бэкенд server-php/).
+// В dev-режиме запросы проксируются Vite на PHP dev-сервер http://localhost:4000
+// (php -S localhost:4000 server-php/dev-router.php, см. vite.config.js),
 // в прод-режиме статика и API раздаются с одного сайта IIS — правило ^api/(.*)
 // в web.config переписывает их на /server-php/index.php.
 export const TOKEN_KEY = 'sv_session_token';

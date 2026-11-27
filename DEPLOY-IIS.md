@@ -5,7 +5,7 @@
 1. **Фронтенд** — SPA на React/Vite (статические файлы `dist/`), раздаётся IIS.
 2. **Бэкенд** — **PHP API** (`server-php/`, точка входа `server-php/index.php`) на MySQL: авторизация, JWT, bcrypt-хэши паролей (`password_hash`), почтовые приглашения/сброс (SMTP или outbox), CRUD пользователей и отчётов. Работает как нативное приложение IIS через FastCGI — **Node.js не требуется**.
 
-> Node-версия (`server/index.js` + SQLite) осталась в репозитории только как легаси/локальная разработка. Данная инструкция описывает полностью PHP-сборку: IIS отдаёт статику `dist/` и исполняет `server-php/` на том же сайте.
+Данная инструкция описывает полностью PHP-сборку: IIS отдаёт статику `dist/` и исполняет `server-php/` на том же сайте.
 
 ---
 
@@ -152,7 +152,7 @@ $GLOBALS['SMTP_PASS']           = 'app-password';
 $GLOBALS['MAIL_FROM']           = 'no-reply@svdrivers.local';
 ```
 
-Все переменные также читаются из окружения (`getenv`), если вы предпочитаете задавать их в настройках пула IIS. Права на запись нужны только каталогу `server-php\data\` (outbox-письма; при sqlite-режиме — ещё и БД-файл там же):
+Все переменные также читаются из окружения (`getenv`), если вы предпочитаете задавать их в настройках пула IIS. Права на запись нужны только каталогу `server-php\data\` (outbox-письма):
 
 ```bat
 icacls C:\inetpub\svdrivers-web\server-php\data /grant IIS_IUSRS:(OI)(CI)M /T
@@ -175,26 +175,9 @@ C:\php\php.exe C:\inetpub\svdrivers-web\server-php\database\seed.php
 
 ---
 
-## 5. (Не требуется) Автозапуск как служба Windows
+## 5. Автозапуск
 
-Для PHP-бэкенда отдельная служба **не нужна**: код исполняет сам IIS через FastCGI (процессы `php-cgi.exe` пулит IIS, перезапускается вместе с сайтом/пулом). Раздел сохранён только для легаси Node-версии (`server/index.js`) — если она вам не используется, пропускайте.
-
-<details>
-<summary>Легаси: запуск Node API через NSSM (не нужен для PHP-сборки)</summary>
-
-1. Скачайте NSSM: https://nssm.cc/download, распакуйте `win64\nssm.exe` в `C:\svdrivers-api\bin`.
-2. Установка службы (cmd от администратора):
-
-```bat
-C:\svdrivers-api\bin\nssm install SVdriversAPI "C:\Program Files\nodejs\node.exe" "C:\svdrivers-api\server\index.js"
-C:\svdrivers-api\bin\nssm set SVdriversAPI AppDirectory C:\svdrivers-api
-C:\svdrivers-api\bin\nssm set SVdriversAPI AppEnvironmentExtra PORT=4000 JWT_SECRET=ЗаменитеНаСлучайнуюСтроку SMTP_HOST=smtp.yandex.ru SMTP_PORT=465 SMTP_USER=you@yandex.ru SMTP_PASS=app-password APP_BASE_URL=http://localhost:8080 SVDRIVERS_DATA_DIR=C:\svdrivers-data
-C:\svdrivers-api\bin\nssm start SVdriversAPI
-```
-
-Логи службы: `C:\svdrivers-api\logs\` (задаются параметрами `stdout`/`stderr` в NSSM).
-
-</details>
+Отдельная служба для бэкенда **не нужна**: PHP-код исполняет сам IIS через FastCGI (процессы `php-cgi.exe` пулит IIS, перезапускается вместе с сайтом/пулом). Достаточно, чтобы служба «Все службы» (W3SVC) была настроена на автозапуск.
 
 ---
 
