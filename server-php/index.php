@@ -110,14 +110,15 @@ try {
     if (($path === '' || $path === '/health')) {
         header('Allow: GET, POST');
         json_out(200, ['ok' => true, 'service' => 'svdrivers-api-php', 'method' => $method]);
-    } elseif (str_starts_with($path, '/auth/')) {
+    } elseif ($path === '/auth' || str_starts_with($path, '/auth/')) {
+        // route_auth ожидает путь ПОСЛЕ '/api/auth' — со слэшем: '/login', '/reset-password'.
         route_auth($method, substr($path, strlen('/auth')));
     } elseif ($path === '/me' && $method === 'GET') {
         $user = require_auth();
         json_out(200, ['user' => public_user($user)]);
-    } elseif (str_starts_with($path, '/users')) {
+    } elseif ($path === '/users' || str_starts_with($path, '/users/')) {
         route_users($method, substr($path, strlen('/users')));
-    } elseif (str_starts_with($path, '/reports')) {
+    } elseif ($path === '/reports' || str_starts_with($path, '/reports/')) {
         route_reports($method, substr($path, strlen('/reports')));
     } elseif ($path === '/dev/outbox' && $method === 'GET') {
         // Статистика outbox — только локальная разработка (SMTP не настроен), доступ админу

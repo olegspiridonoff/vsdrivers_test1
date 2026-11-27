@@ -50,6 +50,9 @@ class Db
         $sql = preg_replace('/\bINT\s+AUTO_INCREMENT\s+PRIMARY\s+KEY\b/i', 'INTEGER PRIMARY KEY AUTOINCREMENT', $sql);
         $sql = preg_replace('/\bBIGINT\s+AUTO_INCREMENT\s+PRIMARY\s+KEY\b/i', 'INTEGER PRIMARY KEY AUTOINCREMENT', $sql);
         $sql = str_ireplace('ON UPDATE CURRENT_TIMESTAMP', '', $sql);
+        // NOW() нет в sqlite (DML-запросы не проходят через adapt для CREATE, но
+        // используются в репозиториях) — заменяем на datetime('now')
+        $sql = preg_replace('/\bNOW\s*\(\s*\)/i', "datetime('now')", $sql);
         $sql = preg_replace('/ENUM\([^)]*\)/i', 'TEXT', $sql);
         $sql = preg_replace('/\bTINYINT\s*\(\s*1\s*\)/i', 'INTEGER', $sql);
         $sql = preg_replace('/\bSMALLINT\b/i', 'INTEGER', $sql);

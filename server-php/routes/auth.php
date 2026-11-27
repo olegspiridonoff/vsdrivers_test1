@@ -10,7 +10,7 @@ require_once __DIR__ . '/../lib/mailer.php';
 function route_auth(string $method, string $path): void
 {
     // POST /api/auth/login
-    if ($path === 'login' && $method === 'POST') {
+    if ($path === '/login' && $method === 'POST') {
         $b = body();
         $email = trim((string)($b['email'] ?? ''));
         $password = (string)($b['password'] ?? '');
@@ -25,7 +25,7 @@ function route_auth(string $method, string $path): void
     }
 
     // POST /api/auth/change-password
-    if ($path === 'change-password' && $method === 'POST') {
+    if ($path === '/change-password' && $method === 'POST') {
         $user = require_auth();
         $b = body();
         if (!password_verify((string)($b['current_password'] ?? ''), $user['password_hash'])) {
@@ -38,7 +38,7 @@ function route_auth(string $method, string $path): void
     }
 
     // POST /api/auth/forgot-password (публичный)
-    if ($path === 'forgot-password' && $method === 'POST') {
+    if ($path === '/forgot-password' && $method === 'POST') {
         $b = body();
         $email = trim((string)($b['email'] ?? ''));
         $user = $email !== '' ? UsersRepo::byEmail($email) : null;
@@ -54,7 +54,7 @@ function route_auth(string $method, string $path): void
 
     // POST /api/auth/token-info  (токен в JSON-теле; поддержка GET ?token=... оставлена
     // для совместимости со старыми сборками фронтенда)
-    if ($path === 'token-info' && ($method === 'POST' || $method === 'GET')) {
+    if ($path === '/token-info' && ($method === 'POST' || $method === 'GET')) {
         $t = '';
         if ($method === 'POST') {
             $bt = body();
@@ -76,7 +76,7 @@ function route_auth(string $method, string $path): void
     }
 
     // POST /api/auth/reset-password (сброс или активация регистрации)
-    if ($path === 'reset-password' && $method === 'POST') {
+    if ($path === '/reset-password' && $method === 'POST') {
         $b = body();
         $t = (string)($b['token'] ?? '');
         $rec = $t !== '' ? TokensRepo::validToken($t) : null;
